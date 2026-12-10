@@ -16,5 +16,11 @@
   "command": "/usr/bin/clang++  -I/Users/Phuong/Desktop/snake/build/_deps/terminal_ctrl-src/include/terminal_ctrl -g -std=gnu++20 -arch arm64 -o CMakeFiles/snake.dir/src/Display.cpp.o -c /Users/Phuong/Desktop/snake/src/Display.cpp",
   "file": "/Users/Phuong/Desktop/snake/src/Display.cpp",
   "output": "CMakeFiles/snake.dir/src/Display.cpp.o"
+},
+{
+  "directory": "/Users/Phuong/Desktop/snake/build",
+  "command": "/usr/bin/clang++  -I/Users/Phuong/Desktop/snake/build/_deps/terminal_ctrl-src/include/terminal_ctrl -g -std=gnu++20 -arch arm64 -o CMakeFiles/snake.dir/src/Food.cpp.o -c /Users/Phuong/Desktop/snake/src/Food.cpp",
+  "file": "/Users/Phuong/Desktop/snake/src/Food.cpp",
+  "output": "CMakeFiles/snake.dir/src/Food.cpp.o"
 }
 ]

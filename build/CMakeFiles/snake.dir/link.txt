@@ -1,1 +1,1 @@
-/usr/bin/clang++ -g -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/snake.dir/src/main.cpp.o CMakeFiles/snake.dir/src/Snake.cpp.o CMakeFiles/snake.dir/src/Display.cpp.o -o snake
+/usr/bin/clang++ -g -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/snake.dir/src/main.cpp.o CMakeFiles/snake.dir/src/Snake.cpp.o CMakeFiles/snake.dir/src/Display.cpp.o CMakeFiles/snake.dir/src/Food.cpp.o -o snake

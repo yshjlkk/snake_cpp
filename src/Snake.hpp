@@ -1,6 +1,7 @@
 #pragma once
 #include <vector>
 #include "Position.hpp"
+#include "Grid.hpp"
 
 enum Direction {
     UP,
@@ -20,6 +21,10 @@ void initSnake(Snake& snake, Position start, int size);
 
 void moveSnake(Snake& snake);
 
-bool checkCollision(const Snake& snake);
+bool checkSelfCollision(const Snake& snake);
 
 bool changeDirection(Snake& snake, Direction newDirection);
+
+bool eatFood(const Snake& snake, Position food);
+
+bool checkWallCollision(const Snake& snake, const Grid& grid);

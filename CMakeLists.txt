@@ -17,7 +17,9 @@ add_executable(snake
     src/main.cpp
     src/Snake.cpp
     src/Display.cpp
+    src/Food.cpp
 )
+
 target_compile_features(snake PRIVATE cxx_std_20)
 
 # terminal_ctrl

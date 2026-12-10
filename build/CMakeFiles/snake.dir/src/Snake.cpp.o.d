@@ -859,4 +859,5 @@ CMakeFiles/snake.dir/src/Snake.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX14.5.sdk/usr/include/c++/v1/cstdarg \
   /Library/Developer/CommandLineTools/SDKs/MacOSX14.5.sdk/usr/include/c++/v1/__memory/temp_value.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX14.5.sdk/usr/include/c++/v1/__split_buffer \
-  /Users/Phuong/Desktop/snake/src/Position.hpp
+  /Users/Phuong/Desktop/snake/src/Position.hpp \
+  /Users/Phuong/Desktop/snake/src/Grid.hpp

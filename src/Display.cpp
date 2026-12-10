@@ -1,13 +1,17 @@
 #pragma once
 #include <iostream>
+
 #include "Display.hpp"
+#include "Grid.hpp"
+#include "Snake.hpp"
 
-void draw(const Grid& grid, const Snake& snake) {
 
-    // On parcourt chaque ligne
+void draw(const Grid& grid, const Snake& snake, Position food) {
+
+    // pr colonnes
     for (int y = 0; y < grid.height; y++) {
 
-        // On parcourt chaque colonne
+        // pr lignes
         for (int x = 0; x < grid.width; x++) {
 
             Position current {x, y};
@@ -16,8 +20,14 @@ void draw(const Grid& grid, const Snake& snake) {
             if (grid.isWall(current)) {
                 std::cout << "#";
             }
+            else if (samePosition(current, snake.body[0])) {
+                std::cout << "O";
+            }
 
-            // tete??
+            // nourriture ??
+            else if (samePosition(current, food)) {
+                std::cout << "X";
+            }
             else if (samePosition(current, snake.body[0])) {
                 std::cout << "O";
             }
@@ -41,6 +51,8 @@ void draw(const Grid& grid, const Snake& snake) {
                 else {
                     std::cout << " ";
                 }
+
+
             }
         }
 

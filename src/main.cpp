@@ -7,6 +7,7 @@
 #include "Grid.hpp"
 #include "Snake.hpp"
 #include "Display.hpp"
+#include "Food.hpp"
 
 #include <terminal_ctrl.hpp>
 
@@ -47,30 +48,6 @@
 // }
 
 
-
-
-
-// int main() {
-
-    // Position a {3, 5};
-    // Position b {3, 5};
-    // Position c {3, 4};
-
-    // if (samePosition(a, b)) {
-    //     std::cout << "a et b sur la meme case\n";
-    // }
-
-    // if (!samePosition(a, c)) {
-    //     std::cout << "a et b pas mm cases \n";
-    // }
-
-
-    // Grid grid {15, 15};
-    // Position p {0, 5};
-
-    // if (grid.isWall(p)) {
-    //     std::cout << "C'est un mur !\n";
-    // }
 
 
 
@@ -117,44 +94,98 @@
 
 
 
+
 // int main() {
 
-//     Snake snake;
+    // Grid grid {15, 15};
 
-//     initSnake(snake, {7, 7}, 3);
+    // Snake snake;
+    // initSnake(snake, {7, 7}, 3);
 
-//     std::cout << "Collision : "
-//               << checkCollision(snake) << "\n";
+    // Position food = spawnFood(grid, snake);
 
-//     //pr verif la collision
-//     snake.body[2] = snake.body[0];
 
-//     std::cout << "Collision après modification : "
-//               << checkCollision(snake) << "\n";
+    // //std::cout << "position initiale :\n";
+    // draw(grid, snake, food);
+
+    // std::cout << "\ntest vers la droite :\n";
+    // moveSnake(snake);
+    // draw(grid, snake, food);
+
+    // std::cout << "\ntest vers le haut :\n";
+    // changeDirection(snake, UP);
+    // moveSnake(snake);
+    // draw(grid, snake, food);
 
 //     return 0;
 // }
 
 
 
+
 int main() {
+
 
     Grid grid {15, 15};
 
+    // init du serpent
     Snake snake;
-    initSnake(snake, {7, 7}, 3);
+    initSnake(snake, {13, 7}, 3);
+
+   // fais spawn le food
+   Position food {8, 7};
 
     std::cout << "position initiale :\n";
-    draw(grid, snake);
+    draw(grid, snake, food);
 
-    std::cout << "\ntest vers la droite :\n";
-    moveSnake(snake);
-    draw(grid, snake);
+    std::cout << "\napres deplacement du serpent :\n";
 
-    std::cout << "\ntest vers le haut :\n";
-    changeDirection(snake, UP);
+    // sauvegarde denière partie du serpent
+    Position oldTail = snake.body.back();
+
+   
     moveSnake(snake);
-    draw(grid, snake);
+
+        // test colision mur
+        if (checkWallCollision(snake, grid) || checkSelfCollision(snake)) {
+
+            std::cout << "T4AS TOUCHE LE MUR" << std::endl;
+
+        }
+        else {
+
+            // verif si serpent a mangé
+            if (eatFood(snake, food)) {
+
+                snake.body.push_back(oldTail);
+                snake.score++;
+
+                food = spawnFood(grid, snake);
+            }
+
+            draw(grid, snake, food);
+
+            std::cout << "Score : " << snake.score << std::endl;
+        }
+
+
+    // a mangé?
+    if (eatFood(snake, food)) {
+
+        // restaure la queue r faire grandir
+        snake.body.push_back(oldTail);
+
+        // augmenter le score
+        snake.score++;
+
+        // nouvelle nourriture
+        food = spawnFood(grid, snake);
+    }
+
+    // resultat
+    draw(grid, snake, food);
+
+    std::cout << "Score : " << snake.score << std::endl;
 
     return 0;
 }

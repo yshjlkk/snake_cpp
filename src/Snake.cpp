@@ -51,7 +51,7 @@ void moveSnake(Snake& snake) {
 
 
 // verif des colisions
-bool checkCollision(const Snake& snake) {
+bool checkSelfCollision(const Snake& snake) {
 
     //recup postion de la tete
     Position head = snake.body[0];
@@ -73,7 +73,7 @@ bool checkCollision(const Snake& snake) {
 
 // changement possible?
 bool changeDirection(Snake& snake, Direction newDirection) {
-    
+
     if (snake.direction == RIGHT && newDirection == LEFT) {
         return false;
     }
@@ -94,4 +94,22 @@ bool changeDirection(Snake& snake, Direction newDirection) {
     snake.direction = newDirection;
 
     return true;
+}
+
+
+
+// nourriture à graille
+bool eatFood(const Snake& snake, Position food) {
+    return samePosition(snake.body[0], food);
+}
+
+
+//collisions avec le mur 
+bool checkWallCollision(const Snake& snake, const Grid& grid) {
+
+    // On récupère la tête du serpent
+    Position head = snake.body[0];
+
+    // On vérifie si elle touche un mur
+    return grid.isWall(head);
 }

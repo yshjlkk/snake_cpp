@@ -934,6 +934,7 @@ CMakeFiles/snake.dir/src/main.cpp.o: \
   /Users/Phuong/Desktop/snake/src/Grid.hpp \
   /Users/Phuong/Desktop/snake/src/Snake.hpp \
   /Users/Phuong/Desktop/snake/src/Display.hpp \
+  /Users/Phuong/Desktop/snake/src/Food.hpp \
   /Users/Phuong/Desktop/snake/build/_deps/terminal_ctrl-src/include/terminal_ctrl/terminal_ctrl.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX14.5.sdk/usr/include/termios.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX14.5.sdk/usr/include/sys/termios.h \

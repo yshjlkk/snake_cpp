@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"/Users/Phuong/Desktop/snake/build/cmake_install.cmake",
+		"/Users/Phuong/Desktop/snake/build/_deps/terminal_ctrl-build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

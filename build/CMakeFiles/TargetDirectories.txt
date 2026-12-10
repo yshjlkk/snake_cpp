@@ -1,0 +1,5 @@
+/Users/Phuong/Desktop/snake/build/CMakeFiles/snake.dir
+/Users/Phuong/Desktop/snake/build/CMakeFiles/edit_cache.dir
+/Users/Phuong/Desktop/snake/build/CMakeFiles/rebuild_cache.dir
+/Users/Phuong/Desktop/snake/build/_deps/terminal_ctrl-build/CMakeFiles/edit_cache.dir
+/Users/Phuong/Desktop/snake/build/_deps/terminal_ctrl-build/CMakeFiles/rebuild_cache.dir

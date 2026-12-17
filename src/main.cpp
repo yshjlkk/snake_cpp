@@ -1,6 +1,8 @@
 #include <chrono>
 #include <iostream>
 #include <thread>
+#include <vector>
+
 
 
 #include "Position.hpp"
@@ -8,6 +10,8 @@
 #include "Snake.hpp"
 #include "Display.hpp"
 #include "Food.hpp"
+#include "Obstacle.hpp"
+
 
 #include <terminal_ctrl.hpp>
 
@@ -210,6 +214,7 @@ int main() {
     std::cout << "0 - freewin" << std::endl;
     std::cout << "1 - classique" << std::endl;
     std::cout << "2 - sans murs" << std::endl;
+    std::cout << "3 - obstacles" << std::endl;
 
     // choix du mode
     while (true) {
@@ -217,7 +222,7 @@ int main() {
         std::cout << "\nTon choix de mode : ";
 
         if (std::cin >> gameMode) {
-            if (gameMode >= 0 && gameMode <= 2) {
+            if (gameMode >= 0 && gameMode <= 3) {
                 break;
             }
         }
@@ -367,8 +372,16 @@ int main() {
         Grid grid {width, height};
 
 
-    
         Position food;
+
+
+        // placement init du serpent
+        if (gameMode == 0) {
+            initSnake(snake, {3, 1}, 3);
+        }
+        else {
+            initSnake(snake, {width/2, height/2}, 3);
+        }
 
         // nourriture
         if (gameMode == 0) {
@@ -378,16 +391,19 @@ int main() {
             food = spawnFood(grid, snake);
         }
 
+        // placement des obstacles
+        std::vector<Position> obstacles;
 
-        // placement init du serpent
-        if (gameMode == 0) {
-            initSnake(snake, {3, 1}, 3);
+        if (gameMode == 3) {
+            obstacles = spawnObstacles(grid, snake, food, 8);
         }
+            
+       
 
-        else {
-            initSnake(snake, {width/2, height/2}, 3);
-        }
-                
+        
+
+
+         
 
 
 
@@ -408,10 +424,11 @@ int main() {
 
         int elapsed = 0;
         
+        bool paused = false;
 
         terminal_ctrl::clear_screen(); // ecran propre
         terminal_ctrl::set_cursor_visibility(false); //cache le curseur
-        draw(grid, snake, food);
+        draw(grid, snake, food, obstacles);
 
         while (true) {
 
@@ -435,6 +452,21 @@ int main() {
                     break;
                 }
 
+                else if (key.value() == terminal_ctrl::KeyCode::KEY_p || key.value() == terminal_ctrl::KeyCode::KEY_P) {
+                    paused = !paused;
+                    elapsed = 0; // evite de bouger direct
+
+                    if (paused) {
+                        std::cout << "\n\n       === PAUSE ===" << std::endl;
+                        std::cout << "appuie sur P pour reprendre" << std::endl;
+                    }
+                    else {
+                        terminal_ctrl::set_cursor_position(1, 1);
+                        draw(grid, snake, food, obstacles);
+                        std::cout << "Score : " << snake.score << std::endl;
+                    }
+                }
+
                 else if (key.value() == terminal_ctrl::KeyCode::KEY_m || key.value() == terminal_ctrl::KeyCode::KEY_M) {
                     returnToMenu = true;
                     break;
@@ -443,6 +475,15 @@ int main() {
 
             }
         
+
+        // Si le jeu est en pause, on attend
+        if (paused) {
+            terminal_ctrl::sleep(10);
+            continue;
+        }
+
+
+
 
         // deplacement auto
         terminal_ctrl::sleep(10);
@@ -457,8 +498,9 @@ int main() {
                 elapsed = 0;
 
                 // verif les colisions 
-                if ((gameMode != 2 && checkWallCollision(snake, grid)) || checkSelfCollision(snake)) {
-                    terminal_ctrl::clear_screen();
+                if ((gameMode != 2 && checkWallCollision(snake, grid))
+                        || checkSelfCollision(snake)
+                        || (gameMode == 3 && checkObstacleCollision(snake, obstacles))) {
 
                     std::cout << "====================" << std::endl;
                     std::cout << "    GAME OVER!!!" << std::endl;
@@ -504,7 +546,7 @@ int main() {
                 }
 
                 terminal_ctrl::set_cursor_position(1, 1); // revient en haut a gauche sans effacer
-                draw(grid, snake, food);
+                draw(grid, snake, food, obstacles);
                 std::cout << "Score : " << snake.score << std::endl;
 
                 

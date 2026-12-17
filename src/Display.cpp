@@ -1,12 +1,20 @@
+
 #pragma once
 #include <iostream>
+#include <vector>
 
 #include "Display.hpp"
 #include "Grid.hpp"
 #include "Snake.hpp"
+#include "Obstacle.hpp"
 
 
-void draw(const Grid& grid, const Snake& snake, Position food) {
+void draw(
+    const Grid& grid,
+    const Snake& snake,
+    Position food,
+    const std::vector<Position>& obstacles
+) {
 
     // pr colonnes
     for (int y = 0; y < grid.height; y++) {
@@ -16,7 +24,7 @@ void draw(const Grid& grid, const Snake& snake, Position food) {
 
             Position current {x, y};
 
-            // mur??
+            // murs
             if (grid.isWall(current)) {
                 std::cout << "#";
             }
@@ -24,34 +32,56 @@ void draw(const Grid& grid, const Snake& snake, Position food) {
                 std::cout << "■";
             }
 
-            // nourriture ??
+            // nourriture
             else if (samePosition(current, food)) {
                 std::cout << "o";
             }
-            
 
+
+
+
+
+            // obstacles
             else {
+                bool isObstacle = false;
 
-                bool isBody = false;
-
-                // partie du corps?
-                for (int i = 1; i < snake.body.size(); i++) {
-
-                    if (samePosition(current, snake.body[i])) {
-                        isBody = true;
+                // obs sur la case?
+                for (int i = 0; i < obstacles.size(); i++) {
+                    if (samePosition(current, obstacles[i])) {
+                        isObstacle = true;
                         break;
                     }
                 }
 
-                if (isBody) {
-                    std::cout << "▪";
+                //affichage de l'obstacle
+                if (isObstacle) {
+                    std::cout << "X";
                 }
                 else {
-                    std::cout << " ";
+                    bool isBody = false;
+
+                    // partie du corps
+                    for (int i = 1; i < snake.body.size(); i++) {
+                        if (samePosition(current, snake.body[i])) {
+                            isBody = true;
+                            break;
+                        }
+                    }
+
+                    //affichage du corps
+                    if (isBody) {
+                        std::cout << "▪";
+                    }
+                    else {
+                        std::cout << " ";
+                    }
                 }
-
-
             }
+
+
+
+
+
         }
 
         std::cout << "\n";

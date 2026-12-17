@@ -49,10 +49,10 @@ Le corps du serpent est stocké dans un `vector` de positions. La première posi
 
 J'ai ajouté quatre modes de jeu :
 
-- **Classique** : le Snake habituel, avec les murs et les collisions.
-- **Sans murs** : on peut traverser les bordures et ressortir de l'autre côté.
-- **Obstacles** : des obstacles sont placés aléatoirement sur la grille et doivent être évités.
-- **Freewin** : un petit mode spécial où il faut récupérer les fruits pour gagner.
+- **Classique** : le Snake habituel, avec les murs et les collisions
+- **Sans murs** : on peut traverser les bordures et ressortir de l'autre côté
+- **Obstacles** : des obstacles sont placés aléatoirement sur la grille et doivent être évités
+- **Freewin** : un petit mode bonus juste pour gagner, sans jouer si on a la flemme (c'est du tout droit)
 
 Il y a aussi plusieurs options au démarrage :
 

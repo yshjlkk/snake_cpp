@@ -76,7 +76,7 @@ Pendant une partie :
 
 
 
-- **Le mode sans murs :** il a fallu modifier le déplacement habituel pour que le serpent puisse passer d'un côté à l'autre de la grille, sans déclencher de collision. Mais a cause d'un calcul raté le serpent se baladait juste dans les murs à cause d'un problème de colision
+- **Le mode sans murs :** il a fallu modifier le déplacement habituel pour que le serpent puisse passer d'un côté à l'autre de la grille, sans déclencher de collision. Mais a cause d'un calcul raté le serpent se baladait juste dans les murs ou même en dehors à cause d'un problème de colisions
 
 - **Le mode Freewin :** ici j'ai dû gérer le placement des fruits au fur et à mesure que le serpent grandissait. Le cas le plus compliqué était celui où il n'y avait plus de place pour faire apparaître un nouveau fruit : il fallait alors détecter la victoire plutôt que continuer à chercher une position libre
 

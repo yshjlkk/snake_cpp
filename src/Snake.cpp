@@ -107,9 +107,8 @@ bool eatFood(const Snake& snake, Position food) {
 //collisions avec le mur 
 bool checkWallCollision(const Snake& snake, const Grid& grid) {
 
-    // On récupère la tête du serpent
+    // recup position de la tete
     Position head = snake.body[0];
 
-    // On vérifie si elle touche un mur
     return grid.isWall(head);
 }

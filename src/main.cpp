@@ -68,29 +68,6 @@
 
 
 
-// int main() {
-//     Snake snake;
-
-//     initSnake(snake, {7, 7}, 3);
-
-//     std::cout << "Avant déplacement :\n";
-
-//     for (int i = 0; i < snake.body.size(); i++) {
-//         std::cout << snake.body[i].x << ", "
-//                   << snake.body[i].y << "\n";
-//     }
-
-//     moveSnake(snake);
-
-//     std::cout << "\nAprès déplacement :\n";
-
-//     for (int i = 0; i < snake.body.size(); i++) {
-//         std::cout << snake.body[i].x << ", "
-//                   << snake.body[i].y << "\n";
-//     }
-
-//     return 0;
-// }
 
 
 
@@ -123,69 +100,409 @@
 
 
 
-int main() {
+// int main() {
 
 
-    Grid grid {15, 15};
+//     Grid grid {15, 15};
 
-    // init du serpent
-    Snake snake;
-    initSnake(snake, {13, 7}, 3);
+//     // init du serpent
+//     Snake snake;
+//     initSnake(snake, {13, 7}, 3);
 
-   // fais spawn le food
-   Position food {8, 7};
+//    // fais spawn le food
+//    Position food {8, 7};
 
-    std::cout << "position initiale :\n";
-    draw(grid, snake, food);
+//     std::cout << "position initiale :\n";
+//     draw(grid, snake, food);
 
-    std::cout << "\napres deplacement du serpent :\n";
+//     std::cout << "\napres deplacement du serpent :\n";
 
-    // sauvegarde denière partie du serpent
-    Position oldTail = snake.body.back();
+//     // sauvegarde denière partie du serpent
+//     Position oldTail = snake.body.back();
 
    
-    moveSnake(snake);
+//     moveSnake(snake);
 
-        // test colision mur
-        if (checkWallCollision(snake, grid) || checkSelfCollision(snake)) {
+//         // test colision mur
+//         if (checkWallCollision(snake, grid) || checkSelfCollision(snake)) {
 
-            std::cout << "T4AS TOUCHE LE MUR" << std::endl;
+//             std::cout << "T4AS TOUCHE LE MUR" << std::endl;
 
+//         }
+//         else {
+
+//             // verif si serpent a mangé
+//             if (eatFood(snake, food)) {
+
+//                 snake.body.push_back(oldTail);
+//                 snake.score++;
+
+//                 food = spawnFood(grid, snake);
+//             }
+
+//             draw(grid, snake, food);
+
+//             std::cout << "Score : " << snake.score << std::endl;
+//         }
+
+
+//     // a mangé?
+//     if (eatFood(snake, food)) {
+
+//         // restaure la queue r faire grandir
+//         snake.body.push_back(oldTail);
+
+//         // augmenter le score
+//         snake.score++;
+
+//         // nouvelle nourriture
+//         food = spawnFood(grid, snake);
+//     }
+
+//     // resultat
+//     draw(grid, snake, food);
+
+//     std::cout << "Score : " << snake.score << std::endl;
+
+//     return 0;
+// }
+
+
+int main() {
+
+    int choice;
+
+    std::cout << "===================================" << std::endl;
+    std::cout << "          ALICE'S SNAKE" << std::endl;
+    std::cout << "===================================" << std::endl;
+
+
+    
+    // mode de jeu
+    int gameMode;
+
+    std::cout << "\nchoisis ton mode de jeu :" << std::endl;
+    std::cout << "0 - freewin" << std::endl;
+    std::cout << "1 - classique" << std::endl;
+
+    // choix du mode
+    while (true) {
+
+        std::cout << "tton choix de mode : ";
+
+        if (std::cin >> gameMode) {
+            if (gameMode >= 0 && gameMode <= 1) {
+                break;
+            }
         }
         else {
+            std::cin.clear();
+            std::cin.ignore(1000, '\n');
+        }
 
-            // verif si serpent a mangé
-            if (eatFood(snake, food)) {
+        std::cout << "choix impossible !" << std::endl;
+    }
 
-                snake.body.push_back(oldTail);
-                snake.score++;
 
-                food = spawnFood(grid, snake);
+
+
+
+
+
+
+    int width;
+    int height;
+
+    if (gameMode == 0) {
+
+        //freewin
+        width = 15;
+        height = 3;
+
+        std::cout << "\nMode Freewin : grille 15 x 3" << std::endl;
+
+    }
+
+    else {
+
+        std::cout << "\nchoisis la taille de la grille :" << std::endl;
+        std::cout << "0 - express (7 x 7)" << std::endl;
+        std::cout << "1 - petite (15 x 15)" << std::endl;
+        std::cout << "2 - moyenne (20 x 20)" << std::endl;
+        std::cout << "3 - grande (30 x 30)" << std::endl;
+
+
+            //choix de la taille
+    while (true) {
+
+        std::cout << "Ton choix de taille : ";
+
+        if (std::cin >> choice) {
+            if (choice >= 0 && choice <= 3) {
+                break;
+            }
+        }
+
+            else {
+                std::cin.clear();
+                std::cin.ignore(1000, '\n');
             }
 
-            draw(grid, snake, food);
-
-            std::cout << "Score : " << snake.score << std::endl;
+            std::cout << "Choix impossible !" << std::endl;
         }
 
 
-    // a mangé?
-    if (eatFood(snake, food)) {
 
-        // restaure la queue r faire grandir
-        snake.body.push_back(oldTail);
+        if (choice == 0) {
+            width = 7;
+            height = 7;
+        }
+        else if (choice == 1) {
+            width = 15;
+            height = 15;
+        }
+        else if (choice == 2) {
+            width = 20;
+            height = 20;
+        }
+        else if (choice == 3) {
+            width = 30;
+            height = 30;
+        }
 
-        // augmenter le score
-        snake.score++;
-
-        // nouvelle nourriture
-        food = spawnFood(grid, snake);
     }
 
-    // resultat
-    draw(grid, snake, food);
 
-    std::cout << "Score : " << snake.score << std::endl;
+    
+   
 
-    return 0;
+
+
+    
+
+
+
+
+    int difficulty;
+
+    std::cout << "\nchoisis la difficulté (vitesse) :" << std::endl;
+    std::cout << "0 - ultraaaa lent" << std::endl;
+    std::cout << "1 - Facile" << std::endl;
+    std::cout << "2 - Normal" << std::endl;
+    std::cout << "3 - Difficile" << std::endl;
+
+
+    // choix difficulté (vitesse)
+    while (true) {
+
+    std::cout << "Ton choix de difficulté : ";
+
+    if (std::cin >> difficulty) {
+        if (difficulty >= 0 && difficulty <= 3) {
+            break;
+        }
+    }
+
+    else {
+        std::cin.clear();
+        std::cin.ignore(1000, '\n');
+    }
+
+    std::cout << "Choix impossible !" << std::endl;
+    }
+
+
+    int moveDelay;
+
+    if (difficulty == 0) {
+        moveDelay = 350;
+    }
+    else if (difficulty == 1) {
+        moveDelay = 250;
+    }
+    else if (difficulty == 2) {
+        moveDelay = 150;
+    }
+    else if (difficulty == 3) {
+        moveDelay = 80;
+    }
+
+
+
+    
+
+    
+
+
+    
+
+
+
+    char replay = 'o' ;
+
+
+
+    while (replay == 'o') {
+
+        bool quitGame = false;
+        Grid grid {width, height};
+
+
+        Snake snake;
+        Position food;
+
+        // nourriture
+        if (gameMode == 0) {
+            food = {4, 1};
+        }
+        else {
+            food = spawnFood(grid, snake);
+        }
+
+
+        // placement init du serpent
+        if (gameMode == 0) {
+            initSnake(snake, {3, 1}, 3);
+        }
+
+        else {
+            initSnake(snake, {width/2, height/2}, 3);
+        }
+                
+
+
+
+        // win condition
+        if (food.x == -1) {
+            std::cout << "VICTOIRE ! Grille remplie !" << std::endl;
+            break;
+        }
+
+
+
+
+
+
+    // lecture direct du clavier
+    {
+        terminal_ctrl::RawModeGuard rawMode;
+
+        int elapsed = 0;
+        
+
+        terminal_ctrl::clear_screen(); // ecran propre
+        draw(grid, snake, food);
+
+        while (true) {
+
+            auto key = terminal_ctrl::get_key_non_blocking();
+
+            if (key.has_value()) {
+
+                if (key.value() == terminal_ctrl::KeyCode::KEY_UP) {
+                    changeDirection(snake, UP);
+                }
+                else if (key.value() == terminal_ctrl::KeyCode::KEY_DOWN) {
+                    changeDirection(snake, DOWN);
+                }
+                else if (key.value() == terminal_ctrl::KeyCode::KEY_LEFT) {
+                    changeDirection(snake, LEFT);
+                }
+                else if (key.value() == terminal_ctrl::KeyCode::KEY_RIGHT) {
+                    changeDirection(snake, RIGHT);
+                }
+                else if (key.value() == terminal_ctrl::KeyCode::KEY_ESCAPE) {
+                    quitGame = true; // sortie volontaire
+                    break;
+                
+                }
+        }
+
+        // deplacement auto
+        terminal_ctrl::sleep(10);
+        elapsed += 10;
+
+        if (elapsed >= moveDelay) {
+
+            
+           Position oldTail = snake.body.back();
+
+                moveSnake(snake);
+                elapsed = 0;
+
+                // verif les colisions 
+                if (checkWallCollision(snake, grid) || checkSelfCollision(snake)) {
+                    terminal_ctrl::clear_screen();
+
+                    std::cout << "====================" << std::endl;
+                    std::cout << "      GAME OVER" << std::endl;
+                    std::cout << "====================" << std::endl;
+
+                    std::cout << "score final : " << snake.score << std::endl;
+
+                    break;
+            }
+
+
+                // a mangé?
+                if (eatFood(snake, food)) {
+                    snake.body.push_back(oldTail);
+                    snake.score++;
+
+                    // c'est gratuit
+                    if (gameMode == 0) {
+                        if (snake.score < 10) {
+                            food = {snake.body[0].x + 1, 1};
+                        }
+                    }
+                    else {
+                        food = spawnFood(grid, snake);
+                    }
+                }
+
+
+
+
+                if (gameMode == 0 && snake.score == 10) {
+                    terminal_ctrl::clear_screen();
+                    std::cout << "====================" << std::endl;
+                    std::cout << "         ez " << std::endl;
+                    std::cout << "====================" << std::endl;
+                    std::cout << "Score final : " << snake.score << std::endl;
+                    break;
+                }
+
+
+                // win
+                if (food.x == -1) {
+                    terminal_ctrl::clear_screen();
+                    std::cout << "VICTOIRE ! Grille remplie !" << std::endl;
+                    std::cout << "Score final : " << snake.score << std::endl;
+                    break;
+                }
+
+                // affiche
+                terminal_ctrl::clear_screen(); // efface l'ecran pr redessiner
+                draw(grid, snake, food);
+                std::cout << "Score : " << snake.score << std::endl;
+
+                
+
+            }
+        }
+     } // fin de RawModeGuard
+
+// quitter volontairement!!
+if (quitGame) {
+    break;
 }
+
+std::cout << "Appuie sur o pour rejouer, tout autre touche pour quitter : ";
+std::cin >> replay;
+
+}
+
+return 0;
+
+}
+    

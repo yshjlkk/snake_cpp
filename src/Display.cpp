@@ -21,15 +21,15 @@ void draw(const Grid& grid, const Snake& snake, Position food) {
                 std::cout << "#";
             }
             else if (samePosition(current, snake.body[0])) {
-                std::cout << "O";
+                std::cout << "■";
             }
 
             // nourriture ??
             else if (samePosition(current, food)) {
-                std::cout << "X";
+                std::cout << "o";
             }
             else if (samePosition(current, snake.body[0])) {
-                std::cout << "O";
+                std::cout << "■";
             }
 
             else {
@@ -46,7 +46,7 @@ void draw(const Grid& grid, const Snake& snake, Position food) {
                 }
 
                 if (isBody) {
-                    std::cout << "o";
+                    std::cout << "▪";
                 }
                 else {
                     std::cout << " ";

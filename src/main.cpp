@@ -168,9 +168,34 @@
 // }
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 int main() {
 
-    int choice;
+
+    
+    bool running = true;
+    bool victory = false;
+
+
+    while (running) {
+
+
+
+
+         int choice;
 
     std::cout << "===================================" << std::endl;
     std::cout << "          ALICE'S SNAKE" << std::endl;
@@ -181,17 +206,18 @@ int main() {
     // mode de jeu
     int gameMode;
 
-    std::cout << "\nchoisis ton mode de jeu :" << std::endl;
+    std::cout << "\nChoisis ton mode de jeu :" << std::endl;
     std::cout << "0 - freewin" << std::endl;
     std::cout << "1 - classique" << std::endl;
+    std::cout << "2 - sans murs" << std::endl;
 
     // choix du mode
     while (true) {
 
-        std::cout << "tton choix de mode : ";
+        std::cout << "\nTon choix de mode : ";
 
         if (std::cin >> gameMode) {
-            if (gameMode >= 0 && gameMode <= 1) {
+            if (gameMode >= 0 && gameMode <= 2) {
                 break;
             }
         }
@@ -200,7 +226,7 @@ int main() {
             std::cin.ignore(1000, '\n');
         }
 
-        std::cout << "choix impossible !" << std::endl;
+        std::cout << "Choix impossible !" << std::endl;
     }
 
 
@@ -219,7 +245,7 @@ int main() {
         width = 15;
         height = 3;
 
-        std::cout << "\nMode Freewin : grille 15 x 3" << std::endl;
+        std::cout << "\nmode freewin : grille 15 x 3" << std::endl;
 
     }
 
@@ -232,10 +258,10 @@ int main() {
         std::cout << "3 - grande (30 x 30)" << std::endl;
 
 
-            //choix de la taille
+    //choix de la taille
     while (true) {
 
-        std::cout << "Ton choix de taille : ";
+        std::cout << "\nTon choix de taille : ";
 
         if (std::cin >> choice) {
             if (choice >= 0 && choice <= 3) {
@@ -278,24 +304,21 @@ int main() {
 
 
 
-    
-
-
 
 
     int difficulty;
 
     std::cout << "\nchoisis la difficulté (vitesse) :" << std::endl;
     std::cout << "0 - ultraaaa lent" << std::endl;
-    std::cout << "1 - Facile" << std::endl;
-    std::cout << "2 - Normal" << std::endl;
-    std::cout << "3 - Difficile" << std::endl;
+    std::cout << "1 - lent" << std::endl;
+    std::cout << "2 - normal" << std::endl;
+    std::cout << "3 - rapide" << std::endl;
 
 
     // choix difficulté (vitesse)
     while (true) {
 
-    std::cout << "Ton choix de difficulté : ";
+    std::cout << "\nTon choix de difficulté : ";
 
     if (std::cin >> difficulty) {
         if (difficulty >= 0 && difficulty <= 3) {
@@ -329,26 +352,22 @@ int main() {
 
 
 
-    
+    bool returnToMenu = false;
+    bool replay = true;
 
-    
+    int finalScore = 0;
+    Snake snake;
 
+    while (replay && !returnToMenu && running) {
 
-    
-
-
-
-    char replay = 'o' ;
-
-
-
-    while (replay == 'o') {
+        snake.body.clear();
+        snake.score = 0;
 
         bool quitGame = false;
         Grid grid {width, height};
 
 
-        Snake snake;
+    
         Position food;
 
         // nourriture
@@ -391,6 +410,7 @@ int main() {
         
 
         terminal_ctrl::clear_screen(); // ecran propre
+        terminal_ctrl::set_cursor_visibility(false); //cache le curseur
         draw(grid, snake, food);
 
         while (true) {
@@ -412,11 +432,17 @@ int main() {
                     changeDirection(snake, RIGHT);
                 }
                 else if (key.value() == terminal_ctrl::KeyCode::KEY_ESCAPE) {
-                    quitGame = true; // sortie volontaire
                     break;
-                
                 }
-        }
+
+                else if (key.value() == terminal_ctrl::KeyCode::KEY_m || key.value() == terminal_ctrl::KeyCode::KEY_M) {
+                    returnToMenu = true;
+                    break;
+                }
+                
+
+            }
+        
 
         // deplacement auto
         terminal_ctrl::sleep(10);
@@ -427,15 +453,15 @@ int main() {
             
            Position oldTail = snake.body.back();
 
-                moveSnake(snake);
+                moveSnake(snake, grid, gameMode == 2);
                 elapsed = 0;
 
                 // verif les colisions 
-                if (checkWallCollision(snake, grid) || checkSelfCollision(snake)) {
+                if ((gameMode != 2 && checkWallCollision(snake, grid)) || checkSelfCollision(snake)) {
                     terminal_ctrl::clear_screen();
 
                     std::cout << "====================" << std::endl;
-                    std::cout << "      GAME OVER" << std::endl;
+                    std::cout << "    GAME OVER!!!" << std::endl;
                     std::cout << "====================" << std::endl;
 
                     std::cout << "score final : " << snake.score << std::endl;
@@ -462,13 +488,9 @@ int main() {
 
 
 
-
+                // cond ez
                 if (gameMode == 0 && snake.score == 10) {
-                    terminal_ctrl::clear_screen();
-                    std::cout << "====================" << std::endl;
-                    std::cout << "         ez " << std::endl;
-                    std::cout << "====================" << std::endl;
-                    std::cout << "Score final : " << snake.score << std::endl;
+                    victory = true;
                     break;
                 }
 
@@ -481,8 +503,7 @@ int main() {
                     break;
                 }
 
-                // affiche
-                terminal_ctrl::clear_screen(); // efface l'ecran pr redessiner
+                terminal_ctrl::set_cursor_position(1, 1); // revient en haut a gauche sans effacer
                 draw(grid, snake, food);
                 std::cout << "Score : " << snake.score << std::endl;
 
@@ -492,17 +513,70 @@ int main() {
         }
      } // fin de RawModeGuard
 
-// quitter volontairement!!
-if (quitGame) {
-    break;
+
+     // curseur revisible
+    terminal_ctrl::set_cursor_visibility(true);
+
+    finalScore = snake.score;
+
+    // ecran final
+    if (running && !returnToMenu) {
+
+        terminal_ctrl::clear_screen();
+
+        std::cout << "===================================" << std::endl;
+        std::cout << "          ALICE'S SNAKE" << std::endl;
+        std::cout << "===================================" << std::endl;
+
+        if (victory) {
+            std::cout << "\n       ez " << std::endl;
+        }
+        else {
+            std::cout << "\n       GAME OVER!!!" << std::endl;
+        }
+
+        std::cout << "\n       SCORE FINAL : " << finalScore << std::endl;
+
+
+        std::cout << "\nR - Rejouer" << std::endl;
+        std::cout << "M - Retour à l'accueil" << std::endl;
+        std::cout << "ECHAP - Quitter" << std::endl;
+
+        terminal_ctrl::RawModeGuard rawMode;
+
+        while (true) {
+
+            auto key = terminal_ctrl::get_key_blocking();
+
+            if (key == terminal_ctrl::KeyCode::KEY_r ||
+                key == terminal_ctrl::KeyCode::KEY_R) {
+
+                replay = true;
+                break;
+            }
+
+            else if (key == terminal_ctrl::KeyCode::KEY_m ||
+                    key == terminal_ctrl::KeyCode::KEY_M) {
+
+                returnToMenu = true;
+                break;
+            }
+
+            else if (key == terminal_ctrl::KeyCode::KEY_ESCAPE) {
+
+                running = false;
+                break;
+            }
+    }
 }
 
-std::cout << "Appuie sur o pour rejouer, tout autre touche pour quitter : ";
-std::cin >> replay;
+
+    }
+
+
 
 }
 
 return 0;
-
-}
     
+}

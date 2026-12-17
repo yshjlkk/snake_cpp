@@ -28,9 +28,7 @@ void draw(const Grid& grid, const Snake& snake, Position food) {
             else if (samePosition(current, food)) {
                 std::cout << "o";
             }
-            else if (samePosition(current, snake.body[0])) {
-                std::cout << "■";
-            }
+            
 
             else {
 

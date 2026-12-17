@@ -16,10 +16,12 @@ struct Snake {
     int score;
 };
 
-// declaration!! & pour travailler direct dessus
+
+
+// declarations
 void initSnake(Snake& snake, Position start, int size);
 
-void moveSnake(Snake& snake);
+void moveSnake(Snake& snake, const Grid& grid, bool wrapAround);
 
 bool checkSelfCollision(const Snake& snake);
 

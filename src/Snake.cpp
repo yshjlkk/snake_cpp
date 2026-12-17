@@ -18,7 +18,8 @@ void initSnake(Snake& snake, Position start, int size) {
 
 
 // deplacement
-void moveSnake(Snake& snake) {
+void moveSnake(Snake& snake, const Grid& grid, bool wrapAround) {
+
     // position actuelle
     Position newHead = snake.body[0];
 
@@ -41,13 +42,35 @@ void moveSnake(Snake& snake) {
             break;
     }
 
+
+
+    //mode sans mur --> traverse la grille
+    
+    if (wrapAround) {
+
+        if (newHead.x <= 0) {
+            newHead.x = grid.width - 2;
+        }
+        else if (newHead.x >= grid.width - 1) {
+            newHead.x = 1;
+        }
+
+        if (newHead.y <= 0) {
+            newHead.y = grid.height - 2;
+        }
+        else if (newHead.y >= grid.height - 1) {
+            newHead.y = 1;
+        }
+    }
+
+
+
     // nouvelle tete
     snake.body.insert(snake.body.begin(), newHead);
 
-    // pr supp le dernier element de la queue (mm longueur du snake)
+    // pr supprimer le dernier element de la queue
     snake.body.pop_back();
 }
-
 
 
 // verif des colisions
